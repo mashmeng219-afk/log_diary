@@ -1,0 +1,520 @@
+/* 크랙 라이브러리 — macOS HIG 공통 디자인 시스템 */
+
+:root {
+  color-scheme: light;
+  --font: -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-serif: "Gowun Batang", "RIDIBatang", "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif;
+  --window: #f5f5f7;
+  --sidebar: #e9e8ed;
+  --sidebar-edge: rgba(0, 0, 0, .09);
+  --panel: #ffffff;
+  --panel-2: #fafafa;
+  --row-alt: rgba(0, 0, 0, .022);
+  --hover: rgba(0, 0, 0, .048);
+  --label: rgba(0, 0, 0, .86);
+  --label-2: rgba(0, 0, 0, .56);
+  --label-3: rgba(0, 0, 0, .38);
+  --sep: rgba(0, 0, 0, .09);
+  --sep-strong: rgba(0, 0, 0, .14);
+  --control: #ffffff;
+  --control-edge: rgba(0, 0, 0, .13);
+  --seg-bg: rgba(0, 0, 0, .065);
+  --seg-on: #ffffff;
+  --accent: #007aff;
+  --accent-soft: rgba(0, 122, 255, .12);
+  --toolbar: rgba(245, 245, 247, .8);
+  --shadow-sheet: 0 22px 70px rgba(0, 0, 0, .26), 0 0 0 .5px rgba(0, 0, 0, .16);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, .07), 0 0 0 .5px rgba(0, 0, 0, .08);
+  --up: #1a7f37;
+  --down: #d70015;
+  --warn: #b25f00;
+
+  /* 리더 종이 기본값 (라이트) */
+  --paper-bg: #ffffff;
+  --paper-outer: #f0eff4;
+  --paper-ink: #1d1d1f;
+  --paper-sub: rgba(0, 0, 0, .54);
+  --paper-line: rgba(0, 0, 0, .08);
+  --paper-quote: rgba(0, 122, 255, .07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --window: #1e1e20;
+    --sidebar: #29282d;
+    --sidebar-edge: rgba(0, 0, 0, .5);
+    --panel: #2a2a2d;
+    --panel-2: #303034;
+    --row-alt: rgba(255, 255, 255, .025);
+    --hover: rgba(255, 255, 255, .065);
+    --label: rgba(255, 255, 255, .9);
+    --label-2: rgba(255, 255, 255, .58);
+    --label-3: rgba(255, 255, 255, .36);
+    --sep: rgba(255, 255, 255, .09);
+    --sep-strong: rgba(255, 255, 255, .15);
+    --control: #3a3a3d;
+    --control-edge: rgba(255, 255, 255, .11);
+    --seg-bg: rgba(255, 255, 255, .075);
+    --seg-on: #636366;
+    --accent: #0a84ff;
+    --accent-soft: rgba(10, 132, 255, .2);
+    --toolbar: rgba(30, 30, 32, .8);
+    --shadow-sheet: 0 22px 70px rgba(0, 0, 0, .62), 0 0 0 .5px rgba(255, 255, 255, .12);
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, .34), 0 0 0 .5px rgba(255, 255, 255, .09);
+    --up: #30d158;
+    --down: #ff6961;
+    --warn: #ffb340;
+    --paper-bg: #232326;
+    --paper-outer: #19191b;
+    --paper-ink: rgba(255, 255, 255, .88);
+    --paper-sub: rgba(255, 255, 255, .52);
+    --paper-line: rgba(255, 255, 255, .09);
+    --paper-quote: rgba(10, 132, 255, .14);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --window: #1e1e20;
+  --sidebar: #29282d;
+  --sidebar-edge: rgba(0, 0, 0, .5);
+  --panel: #2a2a2d;
+  --panel-2: #303034;
+  --row-alt: rgba(255, 255, 255, .025);
+  --hover: rgba(255, 255, 255, .065);
+  --label: rgba(255, 255, 255, .9);
+  --label-2: rgba(255, 255, 255, .58);
+  --label-3: rgba(255, 255, 255, .36);
+  --sep: rgba(255, 255, 255, .09);
+  --sep-strong: rgba(255, 255, 255, .15);
+  --control: #3a3a3d;
+  --control-edge: rgba(255, 255, 255, .11);
+  --seg-bg: rgba(255, 255, 255, .075);
+  --seg-on: #636366;
+  --accent: #0a84ff;
+  --accent-soft: rgba(10, 132, 255, .2);
+  --toolbar: rgba(30, 30, 32, .8);
+  --shadow-sheet: 0 22px 70px rgba(0, 0, 0, .62), 0 0 0 .5px rgba(255, 255, 255, .12);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, .34), 0 0 0 .5px rgba(255, 255, 255, .09);
+  --up: #30d158;
+  --down: #ff6961;
+  --warn: #ffb340;
+  --paper-bg: #232326;
+  --paper-outer: #19191b;
+  --paper-ink: rgba(255, 255, 255, .88);
+  --paper-sub: rgba(255, 255, 255, .52);
+  --paper-line: rgba(255, 255, 255, .09);
+  --paper-quote: rgba(10, 132, 255, .14);
+}
+
+/* 리더 전용 종이 테마 오버라이드 */
+[data-paper="white"] {
+  --paper-bg: #ffffff;
+  --paper-outer: #ededf2;
+  --paper-ink: #1b1b1d;
+  --paper-sub: #6b6b70;
+  --paper-line: rgba(0, 0, 0, .08);
+  --paper-quote: rgba(0, 122, 255, .09);
+}
+[data-paper="cream"] {
+  --paper-bg: #fbf8f1;
+  --paper-outer: #efeae0;
+  --paper-ink: #2a2520;
+  --paper-sub: #7a7065;
+  --paper-line: rgba(75, 58, 40, .11);
+  --paper-quote: rgba(185, 132, 68, .14);
+}
+[data-paper="sepia"] {
+  --paper-bg: #f3ead8;
+  --paper-outer: #e5dac4;
+  --paper-ink: #362b1e;
+  --paper-sub: #7e6c56;
+  --paper-line: rgba(84, 62, 36, .13);
+  --paper-quote: rgba(168, 112, 48, .16);
+}
+[data-paper="dark"] {
+  --paper-bg: #242427;
+  --paper-outer: #1a1a1d;
+  --paper-ink: #e7e6e3;
+  --paper-sub: #98989f;
+  --paper-line: rgba(255, 255, 255, .09);
+  --paper-quote: rgba(10, 132, 255, .16);
+}
+[data-paper="oled"] {
+  --paper-bg: #0f0f10;
+  --paper-outer: #050506;
+  --paper-ink: #dad9d6;
+  --paper-sub: #828289;
+  --paper-line: rgba(255, 255, 255, .08);
+  --paper-quote: rgba(100, 168, 255, .14);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 13px/1.45 var(--font);
+  color: var(--label);
+  background: var(--window);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.003em;
+  overflow: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; border-radius: 6px; }
+
+/* macOS HIG 버튼 (24px 기본) */
+button, a, select, summary, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--label);
+  appearance: none;
+  border: .5px solid var(--control-edge);
+  background: var(--control);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0));
+  border-radius: 6px;
+  padding: 3px 11px;
+  min-height: 24px;
+  cursor: pointer;
+  box-shadow: 0 .5px 1px rgba(0, 0, 0, .08);
+  white-space: nowrap;
+  user-select: none;
+}
+.btn svg, .tbtn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.btn:hover { filter: brightness(.97); }
+.btn:active { filter: brightness(.93); }
+.btn:disabled { opacity: .45; pointer-events: none; }
+.btn.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0));
+  box-shadow: 0 .5px 1px rgba(0, 0, 0, .15), inset 0 .5px 0 rgba(255, 255, 255, .22);
+}
+.btn.soft {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+  box-shadow: none;
+  font-weight: 500;
+}
+.btn.danger { color: var(--down); }
+.btn.big { padding: 6px 14px; min-height: 30px; border-radius: 8px; font-weight: 550; }
+
+/* 테두리 없는 맥 툴바 버튼 */
+.tbtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--label);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: default;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color .12s;
+}
+.tbtn:hover { background: var(--hover); }
+.tbtn.on { background: var(--accent-soft); color: var(--accent); font-weight: 550; }
+.tbtn.icon { padding: 4px 7px; min-width: 28px; }
+
+.link { color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+/* macOS 세그먼트 컨트롤 */
+.seg {
+  display: inline-flex;
+  background: var(--seg-bg);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 0;
+  user-select: none;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 2px 11px;
+  border-radius: 5px;
+  cursor: default;
+  min-height: 20px;
+  color: var(--label);
+  position: relative;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+.seg button + button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--sep-strong);
+}
+.seg button.on {
+  background: var(--seg-on);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .05);
+  font-weight: 550;
+}
+.seg button.on::before, .seg button.on + button::before { display: none; }
+
+/* macOS 스위치 */
+.switch {
+  appearance: none;
+  width: 32px;
+  height: 19px;
+  border-radius: 10px;
+  background: var(--seg-bg);
+  position: relative;
+  cursor: default;
+  transition: background .18s;
+  flex: none;
+  margin: 0;
+  box-shadow: inset 0 0 0 .5px var(--sep-strong);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  transition: transform .18s;
+}
+.switch:checked { background: var(--accent); }
+.switch:checked::after { transform: translateX(13px); }
+
+/* 입력 · 검색 · 셀렉트 */
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--seg-bg);
+  border-radius: 7px;
+  padding: 3px 9px;
+  min-height: 26px;
+  width: 172px;
+  min-width: 124px;
+}
+.search input { border: 0; background: transparent; outline: none; width: 100%; min-width: 0; padding: 0; font-size: 12.5px; }
+.search svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.7; opacity: .5; flex: none; }
+
+.inp, select.inp, textarea.inp {
+  border: .5px solid var(--control-edge);
+  background: var(--control);
+  border-radius: 6px;
+  padding: 4px 9px;
+  min-height: 26px;
+  outline: none;
+}
+.inp:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+textarea.inp { line-height: 1.55; resize: vertical; }
+
+/* 시스템 설정 그룹 상자 */
+.group {
+  background: var(--panel);
+  border-radius: 10px;
+  box-shadow: 0 0 0 .5px var(--sep-strong), 0 1px 2px rgba(0, 0, 0, .04);
+}
+.group-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  min-height: 42px;
+}
+.group-row + .group-row { border-top: .5px solid var(--sep); }
+.group-row .grow { flex: 1; min-width: 0; }
+
+.sub { color: var(--label-2); }
+.faint { color: var(--label-3); }
+.small { font-size: 11.5px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.ok { background: #34c759; }
+.dot.no { background: #ff3b30; }
+.dot.warn { background: #ff9500; }
+.dot.idle { background: var(--label-3); }
+
+/* 트래픽 라이트 (창 장식/모달용) */
+.lights { display: inline-flex; align-items: center; gap: 7px; }
+.light { width: 12px; height: 12px; border-radius: 50%; border: .5px solid rgba(0, 0, 0, .15); padding: 0; cursor: default; }
+.light.r { background: #ff5f57; }
+.light.y { background: #febc2e; }
+.light.g { background: #28c840; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1;
+  padding: 3.5px 6.5px;
+  border-radius: 5px;
+  font-weight: 550;
+  background: var(--seg-bg);
+  color: var(--label-2);
+}
+.tag.blue { background: var(--accent-soft); color: var(--accent); }
+.tag.pink { background: rgba(232, 123, 164, .16); color: #c74b7c; }
+.tag.green { background: rgba(52, 199, 89, .15); color: var(--up); }
+
+/* 오른쪽 위 맥 알림 배너 (클릭/터치 시 즉시 닫힘, 모바일에서는 하단 탭 바 위로 배치) */
+.toast {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--panel);
+  color: var(--label);
+  padding: 10px 12px 10px 14px;
+  border-radius: 11px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .22), 0 0 0 .5px var(--sep-strong);
+  font-size: 12.5px;
+  max-width: 370px;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  animation: toastIn .18s cubic-bezier(.2, .9, .3, 1);
+}
+.toast-msg {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.42;
+  word-break: keep-all;
+}
+.toast-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--label-2);
+  padding: 3px 6px;
+  margin: -2px -4px -2px 2px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+}
+.toast-close:hover {
+  background: var(--hover);
+  color: var(--label);
+}
+@media (max-width: 860px) {
+  .toast {
+    top: auto;
+    right: 14px;
+    left: 14px;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    max-width: 420px;
+    margin: 0 auto;
+    border-radius: 14px;
+    padding: 11px 13px 11px 15px;
+  }
+  .app.is-reading ~ .toast {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 맥 시트 (툴바 아래로 내려오는 모달) */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, .26);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 46px 18px 24px;
+  overflow-y: auto;
+}
+.sheet {
+  background: var(--window);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sheet);
+  width: 100%;
+  max-width: 640px;
+  overflow: hidden;
+  animation: sheetDown .18s cubic-bezier(.2, .9, .3, 1);
+}
+.sheet.wide { max-width: 880px; }
+@keyframes sheetDown {
+  from { opacity: 0; transform: translateY(-14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.sheet-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--toolbar);
+  border-bottom: .5px solid var(--sep);
+}
+.sheet-hd h3 { margin: 0; font-size: 13.5px; font-weight: 650; }
+.sheet-bd { padding: 16px 18px; max-height: calc(100vh - 160px); overflow-y: auto; }
+.sheet-ft {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 11px 16px;
+  border-top: .5px solid var(--sep);
+  background: var(--panel-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* 맥 얇은 스크롤 막대 */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, .22);
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(0, 0, 0, .36); }
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, .22); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) ::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, .22); }
+}
+::selection { background: var(--accent-soft); }

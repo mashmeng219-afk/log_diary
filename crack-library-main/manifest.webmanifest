@@ -1,0 +1,52 @@
+{
+  "id": "./",
+  "name": "크랙 라이브러리 — 웹소설 서재 · 다이어리",
+  "short_name": "크랙 라이브러리",
+  "description": "크랙 채팅 내역을 웹소설 리더로 읽고 표지·형광펜·다꾸 스티커·다이어리로 영구 소장하는 개인 서재",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#007aff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "docs/screenshots/v2_01_library.png",
+      "sizes": "1800x1140",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "크랙 라이브러리 서재 화면"
+    },
+    {
+      "src": "docs/screenshots/v2_02_reader.png",
+      "sizes": "1800x1140",
+      "type": "image/png",
+      "label": "크랙 라이브러리 웹소설 리더 화면"
+    }
+  ]
+}
